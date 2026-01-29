@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amorcito 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size: 400% 400%;
+  animation: fondo 15s ease infinite;
+  text-align: center;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+@keyframes fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.seccion {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  animation: aparecer 1.3s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, p {
+  text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin: 20px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.6);
+}
+
+.boton {
+  margin-top: 25px;
+  padding: 15px 35px;
+  background: #ff5fa2;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.2em;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  transition: transform 0.3s;
+}
+
+.boton:hover {
+  transform: scale(1.1);
+}
+
+.corazon {
+  position: fixed;
+  bottom: -10px;
+  font-size: 24px;
+  animation: flotar 8s linear infinite;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.tap {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.tap button {
+  padding: 20px 40px;
+  font-size: 1.3em;
+  border-radius: 40px;
+  border: none;
+  background: #ff5fa2;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio id="musica" loop>
+  <source src="music/musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pantalla de inicio (solo 1 toque) -->
+<div class="tap" id="tap">
+  <button onclick="iniciar()">Toca aquí mi amorcito 💖</button>
+</div>
+
+<div class="seccion" id="s1">
+  <h1>Hola mi amorcito 💖</h1>
+  <h2>Esta página es solo para ti mi reina hermosha 💖</h2>
+  <button class="boton" onclick="siguiente(1)">Continuar 💞</button>
+</div>
+
+<div class="seccion" id="s2">
+  <h2>Y cada momento contigo es muy muy especial mi amorcito 💖</h2>
+  <img src="img/imagen1.jpg">
+  <button class="boton" onclick="siguiente(2)">Siguiente 💗</button>
+</div>
+
+<div class="seccion" id="s3">
+  <h2>Prometo cuidarte, escucharte y elegirte todos los días mi reina hermosha 💖</h2>
+  <img src="img/imagen2.jpg">
+  <button class="boton" onclick="siguiente(3)">Siguiente 💘</button>
+</div>
+
+<div class="seccion" id="s4">
+  <h2>¿Quieres ser mi 14 de febrero, mi viernes 13 y tener un domingo de novios conmigo mi amorcito? 💖</h2>
+  <img src="img/imagen3.jpg">
+  <button class="boton" onclick="siguiente(4)">Sí 💞</button>
+</div>
+
+<div class="seccion" id="s5">
+  <h2>Gracias por decir que sí mi amorcito 💖</h2>
+  <p>Perdón por no ser siempre perfecto, pero de verdad me esfuerzo cada día porque te amo con todo mi corazón 🥹💗</p>
+  <h1 style="font-size:4em;">TE AMOOO 💖💖💖</h1>
+</div>
+
+<script>
+let actual = 1;
+
+function iniciar() {
+  document.getElementById('tap').style.display = 'none';
+  document.getElementById('musica').play();
+  document.getElementById('s1').style.display = 'flex';
+}
+
+function siguiente(n) {
+  document.getElementById('s' + n).style.display = 'none';
+  document.getElementById('s' + (n + 1)).style.display = 'flex';
+}
+
+function crearCorazon() {
+  const c = document.createElement('div');
+  c.className = 'corazon';
+  c.innerHTML = '💖';
+  c.style.left = Math.random() * 100 + 'vw';
+  c.style.animationDuration = (5 + Math.random() * 5) + 's';
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 8000);
+}
+setInterval(crearCorazon, 350);
+</script>
+
+</body>
+</html>
